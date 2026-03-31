@@ -1,0 +1,22 @@
+{
+  "query": "SHOW TABLES;",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway05.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 3epy3hZL6EVmWTj.root --database k8cgaGeKRxQx5EMLcQYMs2 --execute SHOW TABLES;",
+  "rows": [
+    {
+      "Tables_in_k8cgaGeKRxQx5EMLcQYMs2": "__drizzle_migrations"
+    },
+    {
+      "Tables_in_k8cgaGeKRxQx5EMLcQYMs2": "admins"
+    },
+    {
+      "Tables_in_k8cgaGeKRxQx5EMLcQYMs2": "idCards"
+    },
+    {
+      "Tables_in_k8cgaGeKRxQx5EMLcQYMs2": "users"
+    }
+  ],
+  "messages": [],
+  "stdout": "Tables_in_k8cgaGeKRxQx5EMLcQYMs2\n__drizzle_migrations\nadmins\nidCards\nusers\n",
+  "stderr": "",
+  "execution_time_ms": 51
+}
