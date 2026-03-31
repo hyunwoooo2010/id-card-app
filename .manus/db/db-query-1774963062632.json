@@ -1,0 +1,9 @@
+{
+  "query": "INSERT INTO `idCards` (`enrollmentToken`, `token`, `name`, `registration`, `address`, `dateCreated`, `area`, `imgUrl`, `imgKey`, `registeredAt`, `expirationDate`) VALUES ('admin-master-2024', 'test-card-token-12345', '테스트사용자', '900101-1234567', '서울특별시 강남구 테헤란로 123', '2021.01.01', '서울특별시 강남구청장', 'https://d2xsxph8kpxj0f.cloudfront.net/310519663498433791/k8cgaGeKRxQx5EMLcQYMs2/icon_67e30aad.png', 'test/icon.png', '2024-01-01', '2099-12-31')",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway05.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 3epy3hZL6EVmWTj.root --database k8cgaGeKRxQx5EMLcQYMs2 --execute INSERT INTO `idCards` (`enrollmentToken`, `token`, `name`, `registration`, `address`, `dateCreated`, `area`, `imgUrl`, `imgKey`, `registeredAt`, `expirationDate`) VALUES ('admin-master-2024', 'test-card-token-12345', '테스트사용자', '900101-1234567', '서울특별시 강남구 테헤란로 123', '2021.01.01', '서울특별시 강남구청장', 'https://d2xsxph8kpxj0f.cloudfront.net/310519663498433791/k8cgaGeKRxQx5EMLcQYMs2/icon_67e30aad.png', 'test/icon.png', '2024-01-01', '2099-12-31')",
+  "rows": [],
+  "messages": [],
+  "stdout": "",
+  "stderr": "",
+  "execution_time_ms": 56
+}

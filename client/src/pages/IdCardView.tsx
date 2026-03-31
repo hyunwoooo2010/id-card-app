@@ -1,6 +1,7 @@
 import { useEffect, useState, useRef } from "react";
 import { useLocation } from "wouter";
 import { trpc } from "@/lib/trpc";
+import QRCode from "qrcode";
 
 const ICON_URL = "https://d2xsxph8kpxj0f.cloudfront.net/310519663498433791/k8cgaGeKRxQx5EMLcQYMs2/icon_67e30aad.png";
 const QR_CHARS = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
@@ -11,8 +12,13 @@ function randomQrCode() {
   return result;
 }
 
-function getQrUrl(code: string) {
-  return `https://chart.apis.google.com/chart?cht=qr&chs=300x300&chl=${encodeURIComponent(code)}`;
+async function generateQrDataUrl(code: string): Promise<string> {
+  try {
+    return await QRCode.toDataURL(code, { width: 300, margin: 1, color: { dark: "#000000", light: "#FFFFFF" } });
+  } catch (err) {
+    console.error("QR코드 생성 실패:", err);
+    return "";
+  }
 }
 
 export default function IdCardView() {
@@ -24,6 +30,7 @@ export default function IdCardView() {
   const [showDetail, setShowDetail] = useState(false);
   const [countdown, setCountdown] = useState(30);
   const [qrCode, setQrCode] = useState(randomQrCode());
+  const [qrDataUrl, setQrDataUrl] = useState<string>("");
   const countdownRef = useRef(30);
 
   const { data, isLoading, error } = trpc.idCard.getByToken.useQuery(
@@ -38,11 +45,18 @@ export default function IdCardView() {
   // QR 코드 30초 갱신
   useEffect(() => {
     if (isCheck) return;
+    const generateQr = async () => {
+      const newQr = randomQrCode();
+      const dataUrl = await generateQrDataUrl(newQr);
+      setQrCode(newQr);
+      setQrDataUrl(dataUrl);
+    };
+    generateQr();
     const interval = setInterval(() => {
       countdownRef.current -= 1;
       setCountdown(countdownRef.current);
       if (countdownRef.current <= 0) {
-        setQrCode(randomQrCode());
+        generateQr();
         countdownRef.current = 30;
         setCountdown(30);
       }
@@ -127,12 +141,14 @@ export default function IdCardView() {
                   <p className="text-[10px] text-gray-400 text-center mt-1">QR코드를 리더기에 스캔하세요</p>
                 </div>
                 <div className="ml-4 flex-shrink-0">
-                  <img
-                    src={getQrUrl(qrCode)}
-                    alt="QR코드"
-                    className="w-24 h-24 rounded-lg"
-                    key={qrCode}
-                  />
+                  {qrDataUrl && (
+                    <img
+                      src={qrDataUrl}
+                      alt="QR코드"
+                      className="w-24 h-24 rounded-lg bg-white"
+                      key={qrCode}
+                    />
+                  )}
                 </div>
               </div>
             </div>
